@@ -33,7 +33,7 @@ test('Checkbox Text Scenario',async({page})=>
 
                 for(let i=0;i<checkBoxCount;i++)
                 {
-                    await expect(checkBox).nth(i).toBeChecked();
+                    await expect(checkBox.nth(i)).toBeChecked();
                 }
 
             })
