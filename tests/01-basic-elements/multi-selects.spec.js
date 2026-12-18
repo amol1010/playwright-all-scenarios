@@ -14,7 +14,8 @@ test('MultiSelect Scenario',async({page})=>
         // Select few brands 
         let dropDown=page.getByTestId('multiselect-colors')
         // verify total count of brands 
-        await expect(dropDown).toHaveCount(9)
+        const option= dropDown.locator(option)
+        await expect(option).toHaveCount(9)
         // Select multi option from DropDown 
         await dropDown.selectOption(['nike','puma','adidas']);
         //verify checked values assertiosn forselected brands
