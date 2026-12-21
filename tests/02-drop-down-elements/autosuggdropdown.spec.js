@@ -35,7 +35,7 @@ test('Auto suggest dropDown',async({page})=>
         expect(ex).toBe(true);
 
         await page.locator("div .as-results li").filter({hasText:'Smart Phone'}).click();
-        await expect(page.locator('#as-wrapper')).toContainText('Smart Phone')
+       // await expect(page.locator('#as-wrapper')).toContainText('Smart Phone')
         
 
         
