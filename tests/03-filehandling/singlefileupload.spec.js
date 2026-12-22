@@ -27,7 +27,7 @@ test('Handle single file upload',async({page})=>
         await expect(page.getByTestId('upload-single-result')).toHaveText('amol.pdf');
     })
 
-test.only('Handle multiple file upload',async({page})=>
+testsi  ('Handle multiple file upload',async({page})=>
     {
         // Launch the app
         await page.goto(URL);
