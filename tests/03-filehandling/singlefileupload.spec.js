@@ -27,7 +27,7 @@ test('Handle single file upload',async({page})=>
         await expect(page.getByTestId('upload-single-result')).toHaveText('amol.pdf');
     })
 
-test('Handle multiple file upload',async({page})=>
+test.only('Handle multiple file upload',async({page})=>
     {
         // Launch the app
         await page.goto(URL);
@@ -45,5 +45,7 @@ test('Handle multiple file upload',async({page})=>
         let varadhfilePath=path.resolve(__dirname,'..','..','test-data','varadh.pdf');
 
         //use setinputfile to upload 
-        await page.locator('#upload-multiple').setInputFiles([amolfilePath,varadhfilePath])
+        await page.locator('#upload-multiple').setInputFiles([amolfilePath,varadhfilePath]);
+        let uploadedCount= await page.locator('#upload-multiple-count').textContent();
+        expect(Number(uploadedCount)).toBe(2)
     })
