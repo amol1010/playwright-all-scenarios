@@ -27,7 +27,7 @@ test('Verify download file scemnario', async ({ page }) => {
 
     // Verify the file exists
 
-    expect(fs.existSync(filePath)).toBeTruthy();
+    expect(fs.existsSync(filePath)).toBeTruthy();
 
 
 
