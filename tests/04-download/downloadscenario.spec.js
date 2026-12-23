@@ -17,10 +17,11 @@ test('Verify download file scemnario', async ({ page }) => {
             page.locator('a#btn-download-svg').click()
 
         ])
-    // Verify the file name and save the file
 
+    // verify downloaded file name
     let fileName = downloaded.suggestedFilename();
     expect(fileName).toBe('genxevo-logo.svg');
+    // save the file to specific location and change the file name
     let filePath = path.resolve(__dirname, '..', '..', 'test-data', fileName);
     await downloaded.saveAs(filePath)
 
