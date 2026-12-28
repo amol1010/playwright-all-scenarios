@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test"
 import path from 'path'
-import fs from 'fs'
+import fs from "fs/promises";
+
 
 
 let URL = "https://www.playwrightautomation.com/practice.html#section-upload-downloads";
@@ -29,14 +30,10 @@ test('Download File and rename it and add text to it', async ({ page }) => {
 
     // now read the file 
 
-    fs.readFile(filePath, 'utf8', (err, data) => {
-        if (err) {
-            console.error(err);
-            return;
-        }
-        console.log(data);
-    })
+    let original = fs.readFile(filePath, 'utf8', (err, data) => {
 
+    })
+    //Write file replace all exsting content with new content we need use append file to add new content to exsting file
     fs.writeFile(filePath, 'amolPawar', (err) => {
         if (err) {
             console.error(err);
@@ -44,6 +41,12 @@ test('Download File and rename it and add text to it', async ({ page }) => {
         console.log('File written successfully');
     })
 
+    /*// Append text on a new line
+    await fs.appendFile(filePath, "\namolPawar", "utf8");
+
+    // Verify both the old and new content are there
+    const updated = await fs.readFile(filePath, "utf8");
+    expect(updated).toBe(original + "\namolPawar");*/
 
 
 
