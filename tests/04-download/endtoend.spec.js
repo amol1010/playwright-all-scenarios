@@ -7,7 +7,7 @@ let pageTitle = "Practice Playground · Playwright Automation Practice";
 let tabTitle = "Excel / CSV Upload & Download Lab · Playwright Automation Practice"
 let tabURL = "https://www.playwrightautomation.com/excel-upload-download-lab.html"
 
-test.only('Download CSV file update it and reupload and verify the content', async ({ browser }) => {
+test('Download CSV file update it and reupload and verify the content', async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto(URL);
