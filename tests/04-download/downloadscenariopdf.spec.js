@@ -13,7 +13,7 @@ test('Download pdf file and search name in it', async ({ page }) => {
 
     const [download] = await Promise.all(
         [
-            pagw.waitForEvent('download'),
+            page.waitForEvent('download'),
             page.locator('#btn-download-pdf').click()
         ])
     // get the filename of the downloaded file check if it is correct 
