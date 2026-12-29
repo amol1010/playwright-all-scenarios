@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test"
 let URL = "https://www.playwrightautomation.com/practice.html#section-table-dynamic";
 let pageTitle = "Practice Playground · Playwright Automation Practice";
 
-test.only('Print all column headers', async ({ page }) => {
+test('Print all column headers', async ({ page }) => {
 
     //Navigation
     await page.goto(URL);
