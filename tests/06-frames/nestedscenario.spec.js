@@ -23,5 +23,11 @@ test('Handle Nested Framework', async ({ page }) => {
     await expect(nestediframe.getByRole('Radio', { name: 'Business' })).toBeChecked();
 
 
+    // verify submit enquery button is enable
+    const submitButton = travelFrame.getByRole('button', { name: 'Submit Enquiry' });
+    await expect(submitButton).toBeEnabled();
+    await submitButton.click();
+
+
 
 })
