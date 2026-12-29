@@ -13,6 +13,7 @@
                 {
                     await page.goto(URL)
                 });
+                // Example of  page assertions 
             await test.step('verify page title',async()=>
                 {
                     await expect(page).toHaveTitle(pageTitle);
@@ -33,6 +34,7 @@
                 {
                     await page.getByRole('button',{ name:'Submit'}).click();
                 })
+                // Text Assertions 
             await test.step('verify submitted ',async()=>
                 {
                     await expect(page.locator('[data-testid="text-inputs-status"]')).toContainText('submitted');

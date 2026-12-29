@@ -57,6 +57,7 @@ test('Verify radio section', async ({ page }) =>
           await page.getByRole('radio', { name: 'Male',exact:true}).check();
         });
 
+            // checked assertions 
          await test.step('Verify Male radio button is checked', async () => 
             {
                 await expect(page.getByRole('radio', { name: 'Male',exact:true })).toBeChecked();
