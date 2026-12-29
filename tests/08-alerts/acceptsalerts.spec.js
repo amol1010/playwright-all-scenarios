@@ -23,6 +23,8 @@ test('Handle accept alert pop', async ({ page }) => {
     })
     await page.locator('#btn-alert').click();
 
+    await expect(page.locator('#alert-result-section #alert-result')).toHaveText('Alert accepted.');
+
 
 
 
