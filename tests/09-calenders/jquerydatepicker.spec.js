@@ -28,7 +28,7 @@ test('Handle jquery data picker for next year', async ({ page }) => {
     }
 })
 
-test.only('Handle jquery data picker', async ({ page }) => {
+test('Handle jquery data picker', async ({ page }) => {
     await page.goto(URL);
     await expect(page).toHaveTitle(pageTitle);
 
