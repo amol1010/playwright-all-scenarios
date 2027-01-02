@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 let URL = "https://www.playwrightautomation.com/practice.html#section-datepicker-arrow"
 let pageTitle = "Practice Playground · Playwright Automation Practice"
 
-test('Handle dropdown based date picker', async ({ page }) => {
+test.only('Handle dropdown based date picker', async ({ page }) => {
     await page.goto(URL);
     await expect(page).toHaveTitle(pageTitle)
 
@@ -26,6 +26,8 @@ test('Handle dropdown based date picker', async ({ page }) => {
             break
         }
     }
+
+    await expect(page.locator('#dp-dd-display')).toContainText(`${jquryDate} Dec ${jquryYear}`)
 
 
 
