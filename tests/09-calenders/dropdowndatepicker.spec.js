@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 let URL = "https://www.playwrightautomation.com/practice.html#section-datepicker-arrow"
 let pageTitle = "Practice Playground · Playwright Automation Practice"
 
-test.only('Handle dropdown based date picker', async ({ page }) => {
+test('Handle dropdown based date picker', async ({ page }) => {
     await page.goto(URL);
     await expect(page).toHaveTitle(pageTitle)
 
